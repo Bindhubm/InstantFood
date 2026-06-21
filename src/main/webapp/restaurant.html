@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InstantFood</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --deep-forest:#00473c;
+    --lime-glow:#e6ff55;
+    --sage-mist:#d8e5d6;
+    --warm-sand:#e8dcc6;
+    --cream-canvas:#f4f3e7;
+    --forest-shadow:#0e150e;
+    --warm-gray:#8c8c82;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+    background:var(--cream-canvas);
+    color:var(--forest-shadow);
+}
+
+/* ================= NAVBAR ================= */
+
+nav{
+    width:100%;
+    padding:25px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:var(--cream-canvas);
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:700;
+    color:var(--deep-forest);
+}
+
+.nav-links{
+    display:flex;
+    gap:25px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:var(--deep-forest);
+    font-weight:700;
+    text-transform:uppercase;
+    font-size:14px;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    height:90vh;
+    background:url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1600&q=80");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+}
+
+.hero-box{
+    background:rgba(244,243,231,.95);
+    padding:40px;
+    margin-left:80px;
+    border-radius:24px;
+    max-width:600px;
+}
+
+.hero-box p{
+    color:var(--deep-forest);
+    font-weight:700;
+    margin-bottom:15px;
+    text-transform:uppercase;
+    letter-spacing:2px;
+}
+
+.hero-box h1{
+    font-size:80px;
+    line-height:.85;
+    color:var(--deep-forest);
+    margin-bottom:20px;
+}
+
+.hero-box button{
+    background:var(--lime-glow);
+    color:var(--forest-shadow);
+    border:none;
+    padding:16px 28px;
+    border-radius:9999px;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+/* ================= SECTION ================= */
+
+.section{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+    padding:80px 0;
+}
+
+.section-title{
+    font-size:55px;
+    font-weight:700;
+    color:var(--deep-forest);
+    margin-bottom:50px;
+}
+
+/* ================= RESTAURANT GRID ================= */
+
+.restaurant-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+    gap:35px;
+}
+
+/* ================= CARD ================= */
+
+.restaurant-card{
+    background:white;
+    border-radius:24px;
+    overflow:hidden;
+    padding-bottom:20px;
+    box-shadow:0 4px 20px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.restaurant-card:hover{
+    transform:translateY(-5px);
+}
+
+.restaurant-card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.restaurant-name{
+    font-size:24px;
+    font-weight:700;
+    margin-bottom:15px;
+    color:var(--deep-forest);
+}
+
+/* ================= DETAILS ================= */
+
+.card-content p{
+    margin-bottom:8px;
+    font-size:14px;
+    line-height:1.5;
+    color:#333;
+}
+
+.card-content strong{
+    color:var(--deep-forest);
+}
+
+.rating{
+    color:var(--deep-forest);
+    font-weight:700;
+}
+
+.active{
+    color:green;
+    font-weight:700;
+}
+
+.inactive{
+    color:red;
+    font-weight:700;
+}
+
+.image-path{
+    font-size:13px;
+    color:#666;
+    word-break:break-word;
+}
+
+/* ================= BUTTON ================= */
+
+.view-btn{
+    margin-top:15px;
+    background:var(--lime-glow);
+    color:var(--forest-shadow);
+    border:none;
+    padding:12px 22px;
+    border-radius:9999px;
+    font-size:14px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.view-btn:hover{
+    opacity:.9;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    background:var(--deep-forest);
+    color:var(--cream-canvas);
+    text-align:center;
+    padding:80px 20px;
+}
+
+footer h2{
+    font-size:50px;
+    margin-bottom:15px;
+}
+
+footer p{
+    color:#d8e5d6;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:768px){
+
+nav{
+    padding:20px;
+}
+
+.nav-links{
+    gap:12px;
+}
+
+.hero-box{
+    margin:20px;
+}
+
+.hero-box h1{
+    font-size:50px;
+}
+
+.section-title{
+    font-size:40px;
+}
+
+.restaurant-grid{
+    grid-template-columns:1fr;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">InstantFood</div>
+
+<div class="nav-links">
+<a href="#">Home</a>
+<a href="login.html">Login</a>
+<a href="register.html">Register</a>
+<a href="#">Profile</a>
+</div>
+
+</nav>
+
+<section class="hero">
+
+<div class="hero-box">
+
+<p>Fresh • Healthy • Fast</p>
+
+<h1>Discover<br>Great Food</h1>
+
+<button>Order Now</button>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2 class="section-title">Popular Restaurants</h2>
+
+<div class="restaurant-grid">
+
+<!-- CARD 1 -->
+
+<div class="restaurant-card">
+<img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=900&q=80">
+<div class="card-content">
+<h2 class="restaurant-name">Meghana Foods</h2>
+<p><strong>Cuisine Type:</strong> South Indian, Biryani</p>
+<p><strong>Delivery Time:</strong> 30 mins</p>
+<p><strong>Address:</strong> Madhapur, Hyderabad</p>
+<p><strong>Rating:</strong> <span class="rating">★ 4.8</span></p>
+<p><strong>Status:</strong> <span class="active">Active</span></p>
+<p class="image-path"><strong>Image Path:</strong> images/meghana.jpg</p>
+<button class="view-btn">View Restaurant</button>
+</div>
+</div>
+
+<div class="restaurant-card">
+<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80">
+<div class="card-content">
+<h2 class="restaurant-name">Pizza Hut</h2>
+<p><strong>Cuisine Type:</strong> Italian, Pizza</p>
+<p><strong>Delivery Time:</strong> 25 mins</p>
+<p><strong>Address:</strong> Jubilee Hills, Hyderabad</p>
+<p><strong>Rating:</strong> <span class="rating">★ 4.6</span></p>
+<p><strong>Status:</strong> <span class="active">Active</span></p>
+<p class="image-path"><strong>Image Path:</strong> images/pizzahut.jpg</p>
+<button class="view-btn">View Restaurant</button>
+</div>
+</div>
+
+<div class="restaurant-card">
+<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80">
+<div class="card-content">
+<h2 class="restaurant-name">Burger King</h2>
+<p><strong>Cuisine Type:</strong> Fast Food, Burgers</p>
+<p><strong>Delivery Time:</strong> 20 mins</p>
+<p><strong>Address:</strong> Gachibowli, Hyderabad</p>
+<p><strong>Rating:</strong> <span class="rating">★ 4.5</span></p>
+<p><strong>Status:</strong> <span class="active">Active</span></p>
+<p class="image-path"><strong>Image Path:</strong> images/burgerking.jpg</p>
+<button class="view-btn">View Restaurant</button>
+</div>
+</div>
+
+<div class="restaurant-card">
+<img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=900&q=80">
+<div class="card-content">
+<h2 class="restaurant-name">KFC</h2>
+<p><strong>Cuisine Type:</strong> Chicken, Fast Food</p>
+<p><strong>Delivery Time:</strong> 22 mins</p>
+<p><strong>Address:</strong> Hitech City, Hyderabad</p>
+<p><strong>Rating:</strong> <span class="rating">★ 4.4</span></p>
+<p><strong>Status:</strong> <span class="active">Active</span></p>
+<p class="image-path"><strong>Image Path:</strong> images/kfc.jpg</p>
+<button class="view-btn">View Restaurant</button>
+</div>
+</div>
+
+<div class="restaurant-card">
+<img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80">
+<div class="card-content">
+<h2 class="restaurant-name">Paradise</h2>
+<p><strong>Cuisine Type:</strong> Hyderabadi Biryani</p>
+<p><strong>Delivery Time:</strong> 35 mins</p>
+<p><strong>Address:</strong> Secunderabad, Hyderabad</p>
+<p><strong>Rating:</strong> <span class="rating">★ 4.7</span></p>
+<p><strong>Status:</strong> <span class="active">Active</span></p>
+<p class="image-path"><strong>Image Path:</strong> images/paradise.jpg</p>
+<button class="view-btn">View Restaurant</button>
+</div>
+</div>
+
+<div class="restaurant-card">
+<img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80">
+<div class="card-content">
+<h2 class="restaurant-name">Chinese Wok</h2>
+<p><strong>Cuisine Type:</strong> Chinese, Noodles</p>
+<p><strong>Delivery Time:</strong> 28 mins</p>
+<p><strong>Address:</strong> Kondapur, Hyderabad</p>
+<p><strong>Rating:</strong> <span class="rating">★ 4.3</span></p>
+<p><strong>Status:</strong> <span class="active">Active</span></p>
+<p class="image-path"><strong>Image Path:</strong> images/chinesewok.jpg</p>
+<button class="view-btn">View Restaurant</button>
+</div>
+</div>
+
+</section>
+
+<footer>
+
+<h2>InstantFood</h2>
+
+<p>Fresh food delivered to your doorstep.</p>
+
+</footer>
+
+</body>
+</html>
